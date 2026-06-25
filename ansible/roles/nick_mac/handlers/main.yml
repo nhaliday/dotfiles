@@ -1,0 +1,8 @@
+---
+- name: Reload linkding launchagents
+  community.general.launchd:
+    name: "{{ item }}"
+    state: reloaded
+  loop:
+    - local.linkding.serve
+    - local.linkding.tasks

@@ -1,0 +1,32 @@
+---
+- name: Ensure ~/Library/LaunchAgents exists
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/Library/LaunchAgents"
+    state: directory
+    mode: "0755"
+
+- name: Ensure linkding log directory exists
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/Library/Logs/linkding"
+    state: directory
+    mode: "0755"
+
+- name: Symlink linkding LaunchAgents
+  ansible.builtin.file:
+    src: "{{ playbook_dir }}/../Library/LaunchAgents/{{ item }}"
+    dest: "{{ ansible_env.HOME }}/Library/LaunchAgents/{{ item }}"
+    state: link
+    force: true
+  loop:
+    - local.linkding.serve.plist
+    - local.linkding.tasks.plist
+  notify: Reload linkding launchagents
+
+- name: Bootstrap linkding LaunchAgents
+  community.general.launchd:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - local.linkding.serve
+    - local.linkding.tasks
