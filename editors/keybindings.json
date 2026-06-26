@@ -1,0 +1,5 @@
+// Shared user keybindings for VS Code and Cursor.
+// Symlinked into both editors' User directories by Ansible
+// (see ansible/roles/nick_mac/tasks/editors.yml).
+[
+]

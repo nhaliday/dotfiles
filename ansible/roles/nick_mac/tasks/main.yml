@@ -5,6 +5,9 @@
 - name: Linkding LaunchAgents
   ansible.builtin.import_tasks: linkding.yml
 
+- name: Editor config symlinks
+  ansible.builtin.import_tasks: editors.yml
+
 # This helps with running on Retina display. Also helps to set fractional scaling in
 # Settings > Display.
 - name: Get OilsDev VM info

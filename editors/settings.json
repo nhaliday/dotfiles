@@ -1,0 +1,8 @@
+// Shared user settings for VS Code and Cursor.
+// This file is symlinked into both editors' User directories by Ansible
+// (see ansible/roles/nick_mac/tasks/editors.yml), so keep settings here
+// generic enough to apply to either editor.
+{
+    "editor.formatOnSave": true,
+    "window.autoDetectColorScheme": true
+}

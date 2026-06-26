@@ -1,0 +1,33 @@
+---
+# Symlink shared editor config into both VS Code and Cursor. The two editors
+# keep entirely separate User directories under ~/Library/Application Support
+# and never share config on their own, so we point both at one source in the
+# repo. Only individual files are symlinked — the User directory itself holds
+# mutable editor state (globalStorage, workspaceStorage, History) that must
+# not be repo-managed.
+- name: Ensure editor User directories exist
+  ansible.builtin.file:
+    path: "{{ ansible_env.HOME }}/Library/Application Support/{{ item }}/User"
+    state: directory
+    mode: "0755"
+  loop:
+    - Code
+    - Cursor
+
+- name: Symlink shared editor config into VS Code and Cursor
+  vars:
+    appsupport: "{{ ansible_env.HOME }}/Library/Application Support"
+  ansible.builtin.file:
+    src: "{{ playbook_dir }}/../editors/{{ item.file }}"
+    dest: "{{ appsupport }}/{{ item.app }}/User/{{ item.file }}"
+    state: link
+    force: true
+  loop:
+    - app: Code
+      file: settings.json
+    - app: Code
+      file: keybindings.json
+    - app: Cursor
+      file: settings.json
+    - app: Cursor
+      file: keybindings.json
