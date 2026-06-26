@@ -1,0 +1,12 @@
+---
+# Symlink a single global Prettier config into the home directory. Prettier
+# discovers config by walking up from the file being formatted to the home
+# directory, so a home-level ~/.prettierrc.json acts as the shared default for
+# every editor (Neovim, VS Code, Cursor) and every project that lacks its own
+# config. Project-local .prettierrc files still take precedence.
+- name: Symlink global Prettier config into home directory
+  ansible.builtin.file:
+    src: "{{ playbook_dir }}/../prettier/prettierrc.json"
+    dest: "{{ ansible_env.HOME }}/.prettierrc.json"
+    state: link
+    force: true

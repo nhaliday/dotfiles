@@ -4,5 +4,11 @@
 // generic enough to apply to either editor.
 {
     "editor.formatOnSave": true,
-    "window.autoDetectColorScheme": true
+    "window.autoDetectColorScheme": true,
+    // Format Markdown with Prettier, which reads the shared ~/.prettierrc.json
+    // (printWidth 80, proseWrap always) symlinked by Ansible.
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+    },
 }

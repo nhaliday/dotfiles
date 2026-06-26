@@ -2,6 +2,9 @@
 - name: Config symlinks
   ansible.builtin.import_tasks: config.yml
 
+- name: Global Prettier config
+  ansible.builtin.import_tasks: prettier.yml
+
 - name: Install Perl modules for latexindent
   become: true
   community.general.cpanm:
