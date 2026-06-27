@@ -26,9 +26,18 @@ if [ -e "$NEW_DIR" ]; then
     exit 1
 fi
 
-# Convert paths to Claude's format (replace / and . with -)
+# Refuse to run while Claude Code may be writing to project state
+if pgrep -x claude >/dev/null 2>&1; then
+    echo "Warning: 'claude' processes are running. Exit Claude Code sessions before"
+    echo "continuing to avoid racing the JSONL writer."
+    read -p "Continue anyway? [y/N]: " -n 1 -r
+    echo
+    [[ $REPLY =~ ^[Yy]$ ]] || { echo "Aborted."; exit 1; }
+fi
+
+# Convert paths to Claude's format (replace /, ., and _ with -)
 # Need to do this BEFORE moving the directory to check for existing context
-OLD_ENCODED=$(echo "$OLD_ABS" | sed 's/[\/.]/-/g')
+OLD_ENCODED=$(echo "$OLD_ABS" | sed 's/[\/._]/-/g')
 
 # Figure out what the new absolute path will be
 if [[ "$NEW_DIR" = /* ]]; then
@@ -45,7 +54,7 @@ else
     fi
 fi
 
-NEW_ENCODED=$(echo "$NEW_ABS_FUTURE" | sed 's/[\/.]/-/g')
+NEW_ENCODED=$(echo "$NEW_ABS_FUTURE" | sed 's/[\/._]/-/g')
 
 CLAUDE_DIR="$HOME/.claude"
 
@@ -138,6 +147,10 @@ if [ -d "$CLAUDE_DIR/projects/$NEW_ENCODED" ]; then
     SESSION_FILES=$(find "$CLAUDE_DIR/projects/$NEW_ENCODED" -name "*.jsonl" 2>/dev/null)
     if [ -n "$SESSION_FILES" ]; then
         echo "Updating session file references..."
+        # Backup session JSONLs before in-place sed (history.jsonl is backed up below)
+        BACKUP_DIR="$CLAUDE_DIR/projects/$NEW_ENCODED.backup.$(date +%Y%m%d-%H%M%S)"
+        cp -R "$CLAUDE_DIR/projects/$NEW_ENCODED" "$BACKUP_DIR"
+        echo "  ✓ Backed up sessions to $BACKUP_DIR"
         find "$CLAUDE_DIR/projects/$NEW_ENCODED" -name "*.jsonl" -exec sed -i '' "s|$OLD_ABS|$NEW_ABS_FUTURE|g" {} \;
         echo "✓ Updated session files"
         echo ""
