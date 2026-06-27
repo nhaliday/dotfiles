@@ -1,0 +1,4 @@
+---
+- name: Stow bin into ~/bin
+  ansible.builtin.command:
+    cmd: stow --restow --target={{ ansible_env.HOME }}/bin --dir={{ playbook_dir }}/.. bin

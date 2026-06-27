@@ -5,6 +5,9 @@
 - name: Global Prettier config
   ansible.builtin.import_tasks: prettier.yml
 
+- name: Stow bin scripts
+  ansible.builtin.import_tasks: bin.yml
+
 - name: Install Perl modules for latexindent
   become: true
   community.general.cpanm:
