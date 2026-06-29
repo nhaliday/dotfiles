@@ -12,8 +12,11 @@ fi
 OLD_DIR="$1"
 NEW_DIR="$2"
 
-# Resolve old directory to absolute path
-OLD_ABS=$(cd "$OLD_DIR" 2>/dev/null && pwd || echo "")
+# Resolve old directory to absolute path. Use `pwd -P` to resolve symlinks to
+# the physical path: Claude Code encodes project state under the real path
+# (e.g. ~/Dropbox -> ~/Library/CloudStorage/Dropbox), so the logical path would
+# never match the on-disk ~/.claude directory names.
+OLD_ABS=$(cd "$OLD_DIR" 2>/dev/null && pwd -P || echo "")
 
 if [ -z "$OLD_ABS" ]; then
     echo "Error: Old directory does not exist: $OLD_DIR"
@@ -48,9 +51,9 @@ else
     NEW_PARENT=$(dirname "$NEW_DIR")
     NEW_BASENAME=$(basename "$NEW_DIR")
     if [ "$NEW_PARENT" = "." ]; then
-        NEW_ABS_FUTURE="$(pwd)/$NEW_BASENAME"
+        NEW_ABS_FUTURE="$(pwd -P)/$NEW_BASENAME"
     else
-        NEW_ABS_FUTURE="$(cd "$NEW_PARENT" 2>/dev/null && pwd)/$NEW_BASENAME"
+        NEW_ABS_FUTURE="$(cd "$NEW_PARENT" 2>/dev/null && pwd -P)/$NEW_BASENAME"
     fi
 fi
 
@@ -163,8 +166,8 @@ echo "  $OLD_ABS"
 echo "  → $NEW_DIR"
 mv "$OLD_ABS" "$NEW_DIR"
 
-# Resolve new directory to absolute path
-NEW_ABS=$(cd "$NEW_DIR" 2>/dev/null && pwd)
+# Resolve new directory to absolute path (physical, matching OLD_ABS)
+NEW_ABS=$(cd "$NEW_DIR" 2>/dev/null && pwd -P)
 echo "✓ Directory moved"
 echo ""
 
