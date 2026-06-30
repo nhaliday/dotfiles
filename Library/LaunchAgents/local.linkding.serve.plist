@@ -7,7 +7,7 @@
     <string>local.linkding.serve</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/nick/Documents/src/linkding</string>
+    <string>/Users/nick/src/linkding</string>
 
     <key>ProgramArguments</key>
     <array>
