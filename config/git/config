@@ -37,3 +37,7 @@
     ff = only
 [include]
     path = ~/.config/git/config-linux
+[credential]
+	helper = 
+	helper = cache --timeout=28800
+	helper = osxkeychain
