@@ -1,43 +1,43 @@
 [user]
-    name = nhaliday
-    email = nick.haliday@gmail.com
+	name = nhaliday
+	email = nick.haliday@gmail.com
 [init]
-    defaultBranch = master
+	defaultBranch = master
 [core]
-    editor = nvim
-    pager = delta --diff-so-fancy
+	editor = nvim
+	pager = delta --diff-so-fancy
 [push]
-    default = simple
+	default = simple
 [alias]
-    l = log --date=local --graph --abbrev-commit --decorate --color --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%cr)%C(reset) %C(bold cyan)[%an]%C(reset) %C(white)%s%C(reset) %C(bold yellow)%d%C(reset)'
-    f = fetch
-    b = branch -vv --sort=committerdate
-    ba = branch -avv --sort=committerdate
-    d = diff
-    dc = diff --cached
-    dh = diff HEAD
-    fm = fetch origin main:main
-    s = status
-    ci = commit
-    co = checkout
-    co- = checkout -- .
-    pl = pull
-    pu = push
-    re = reset
-    re- = reset -- .
-    a = add -A
-    db = branch -d
-    cb = "!create_branch() { set -e; git pull; git checkout -b $1; git push -u origin $1; }; create_branch"
-    v = remote -v
-    st = stash
-    t = log --tags --decorate --simplify-by-decoration --oneline
-    ct = "!create_tag() { set -e; git tag -a $1 -m \"Tagging $1\"; git push origin $1; }; create_tag"
-    top = rev-parse --show-toplevel
+	l = log --date=local --graph --abbrev-commit --decorate --color --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%cr)%C(reset) %C(bold cyan)[%an]%C(reset) %C(white)%s%C(reset) %C(bold yellow)%d%C(reset)'
+	f = fetch
+	b = branch -vv --sort=committerdate
+	ba = branch -avv --sort=committerdate
+	d = diff
+	dc = diff --cached
+	dh = diff HEAD
+	fm = fetch origin main:main
+	s = status
+	ci = commit
+	co = checkout
+	co- = checkout -- .
+	pl = pull
+	pu = push
+	re = reset
+	re- = reset -- .
+	a = add -A
+	db = branch -d
+	cb = "!create_branch() { set -e; git pull; git checkout -b $1; git push -u origin $1; }; create_branch"
+	v = remote -v
+	st = stash
+	t = log --tags --decorate --simplify-by-decoration --oneline
+	ct = "!create_tag() { set -e; git tag -a $1 -m \"Tagging $1\"; git push origin $1; }; create_tag"
+	top = rev-parse --show-toplevel
 [pull]
-    ff = only
+	ff = only
 [include]
-    path = ~/.config/git/config-linux
+	path = ~/.config/git/config-linux
 [credential]
-	helper = 
+	helper =
 	helper = cache --timeout=28800
 	helper = osxkeychain

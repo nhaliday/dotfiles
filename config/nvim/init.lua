@@ -120,6 +120,14 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- git writes its config with tabs; match that instead of the global expandtab.
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "gitconfig",
+	callback = function()
+		vim.bo.expandtab = false
+	end,
+})
+
 vim.opt.background = "dark"
 
 ----------------------------------------------------------------------------------------------------------------
