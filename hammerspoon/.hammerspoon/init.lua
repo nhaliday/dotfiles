@@ -60,3 +60,5 @@ dragOtherToScroll:start()
 -- Allow `hs` CLI to talk to Hammerspoon (e.g. `hs -c "hs.reload()"`)
 require("hs.ipc")
 
+-- Medical scribe helpers (wound care note carry-forward)
+dofile("/Users/nick/Documents/src/medstar_helpers/wound_care.lua")
