@@ -11,4 +11,5 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": true,
   },
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
 }
