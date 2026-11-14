@@ -56,3 +56,7 @@ end)
 overrideOtherMouseDown:start()
 overrideOtherMouseUp:start()
 dragOtherToScroll:start()
+
+-- Allow `hs` CLI to talk to Hammerspoon (e.g. `hs -c "hs.reload()"`)
+require("hs.ipc")
+
