@@ -15,7 +15,7 @@
         <string>run</string>
         <string>manage.py</string>
         <string>runserver</string>
-        <string>127.0.0.1:8000</string>
+        <string>127.0.0.1:9090</string>
     </array>
 
     <key>EnvironmentVariables</key>
