@@ -6,4 +6,10 @@
 
 - name: Stow config into ~/.config
   ansible.builtin.command:
-    cmd: stow --restow --target={{ ansible_facts["env"]["XDG_CONFIG_HOME"] | default(ansible_facts["env"].HOME + "/.config") }} --dir={{ playbook_dir }}/.. config
+    cmd: stow --restow --target={{ ansible_facts["env"]["XDG_CONFIG_HOME"] | default(ansible_facts["env"].HOME + "/.config") }} --dir={{ playbook_dir }}/.. --ignore=^karabiner config
+
+- name: Symlink Karabiner config directory into ~/.config
+  ansible.builtin.file:
+    src: "{{ playbook_dir }}/../config/karabiner"
+    dest: "{{ ansible_facts['env']['XDG_CONFIG_HOME'] | default(ansible_facts['env'].HOME + '/.config') }}/karabiner"
+    state: link

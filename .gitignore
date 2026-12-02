@@ -186,3 +186,6 @@ pyrightconfig.json
 
 ### Reversing a C++ ignore ###
 !*.d
+
+### Karabiner ###
+config/karabiner/automatic_backups/
