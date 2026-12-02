@@ -1,8 +1,14 @@
 ---
-- name: Initialize Fish shell config directory
-  ansible.builtin.command:
-    cmd: /usr/bin/env fish -c exit
-    creates: "{{ ansible_facts['env']['XDG_CONFIG_HOME'] | default(ansible_facts['env'].HOME + '/.config') }}/fish/fish_variables"
+- name: Create Fish config directories
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['XDG_CONFIG_HOME'] | default(ansible_facts['env'].HOME + '/.config') }}/fish/{{ item }}"
+    state: directory
+    mode: "0700"
+  loop:
+    - ""
+    - conf.d
+    - functions
+    - completions
 
 - name: Stow config into ~/.config
   ansible.builtin.command:
