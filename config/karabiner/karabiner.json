@@ -135,6 +135,23 @@
                         "vendor_id": 1133
                     },
                     "manipulate_caps_lock_led": false
+                },
+                {
+                    "fn_function_keys": [
+                        {
+                            "from": { "key_code": "f4" },
+                            "to": [{ "apple_vendor_keyboard_key_code": "spotlight" }]
+                        },
+                        {
+                            "from": { "key_code": "f5" },
+                            "to": [{ "consumer_key_code": "dictation" }]
+                        },
+                        {
+                            "from": { "key_code": "f6" },
+                            "to": [{ "generic_desktop": "do_not_disturb" }]
+                        }
+                    ],
+                    "identifiers": { "is_keyboard": true }
                 }
             ],
             "fn_function_keys": [
