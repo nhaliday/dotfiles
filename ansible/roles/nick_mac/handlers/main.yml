@@ -6,3 +6,11 @@
   loop:
     - local.linkding.serve
     - local.linkding.tasks
+
+# Applies changed keyboard shortcut prefs without logging out.
+- name: Activate keyboard shortcut settings
+  ansible.builtin.command:
+    cmd: >-
+      /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings
+      -u
+  changed_when: true

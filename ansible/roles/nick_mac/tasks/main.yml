@@ -8,6 +8,10 @@
 - name: Editor config symlinks
   ansible.builtin.import_tasks: editors.yml
 
+- name: Keyboard shortcuts
+  ansible.builtin.import_tasks: keyboard_shortcuts.yml
+  tags: keyboard_shortcuts
+
 # This helps with running on Retina display. Also helps to set fractional scaling in
 # Settings > Display.
 - name: Get OilsDev VM info

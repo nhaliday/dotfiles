@@ -1,0 +1,49 @@
+---
+# Free Ctrl+Up/Down for apps (paragraph jumps in remote desktops and editors).
+- name: Disable Ctrl+arrow Mission Control shortcuts
+  vars:
+    nick_mac_symbolichotkeys_plist: >-
+      {{ ansible_facts['env']['HOME'] }}/Library/Preferences/com.apple.symbolichotkeys.plist
+    nick_mac_disabled_symbolic_hotkeys:
+      - id: 32
+        name: Mission Control (Ctrl+Up)
+        parameters: [65535, 126, 8650752]
+      - id: 33
+        name: Application windows (Ctrl+Down)
+        parameters: [65535, 125, 8650752]
+  block:
+    - name: Read current state of symbolic hotkeys
+      ansible.builtin.command:
+        argv:
+          - /usr/libexec/PlistBuddy
+          - -c
+          - "Print :AppleSymbolicHotKeys:{{ item.id }}:enabled"
+          - "{{ nick_mac_symbolichotkeys_plist }}"
+      loop: "{{ nick_mac_disabled_symbolic_hotkeys }}"
+      loop_control:
+        label: "{{ item.name }}"
+      register: nick_mac_symbolic_hotkey_states
+      changed_when: false
+      failed_when: false
+
+    - name: Disable symbolic hotkeys
+      ansible.builtin.command:
+        argv:
+          - defaults
+          - write
+          - com.apple.symbolichotkeys
+          - AppleSymbolicHotKeys
+          - -dict-add
+          - "{{ item.item.id }}"
+          - >-
+            <dict><key>enabled</key><false/><key>value</key><dict>
+            <key>parameters</key><array>
+            {% for p in item.item.parameters %}<integer>{{ p }}</integer>{% endfor %}
+            </array>
+            <key>type</key><string>standard</string></dict></dict>
+      loop: "{{ nick_mac_symbolic_hotkey_states.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+      when: item.stdout | trim != "false"
+      changed_when: true
+      notify: Activate keyboard shortcut settings

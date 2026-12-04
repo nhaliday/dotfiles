@@ -44,6 +44,7 @@ ansible/
     basic_settings.yml       # Fish shell setup (add to /etc/shells, chsh)
     linkding.yml             # linkding LaunchAgents
     editors.yml              # VS Code / Cursor settings symlinks
+    keyboard_shortcuts.yml   # disable macOS Ctrl+Up/Down Mission Control hotkeys
   roles/nick_ubuntu/        # Debian/Ubuntu only
 ```
 
@@ -65,3 +66,4 @@ The default shell is **Fish** (`/opt/homebrew/bin/fish`), set via Ansible. Zsh c
 ## Conventions
 
 - Commit messages consist of a comma-separated list of components modified (often paths in the repo) and a message, separated by a colon. The component list might, for example, include some subset of `config/fish, config/nvim, git, claude, ansible`.
+- A code comment may give a brief, punchy "why" (one line, ideally). Detailed rationale, alternatives considered, and findings go in the commit message body.
