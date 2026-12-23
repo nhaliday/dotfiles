@@ -62,6 +62,3 @@ require("hs.ipc")
 
 -- Medical scribe helpers (wound care note carry-forward)
 dofile("/Users/nick/Documents/src/medstar_helpers/wound_care.lua")
-
--- Dictionary.app: Return in the search field focuses the entry so the wheel scrolls it
-dictionaryFocus = require("dictionary_focus")
